@@ -1,0 +1,238 @@
+/* ========== Переменные тем ========== */
+:root {
+  --btn-green: #4cbb17;
+  --radius: 34px;
+  --shadow: 8px 8px 6px rgba(0, 0, 0, .38);
+}
+:root[data-theme="dark"] {
+  --bg: linear-gradient(125deg, #333 0%, #8e8e8e 22%, #d2d2d2 48%, #fff 72%);
+  --card: #424242;
+  --text: #ffffff;
+  --muted: #b9b9b9;
+  --input-bg: #424242;
+  --input-border: transparent;
+  --placeholder: #bdbdbd;
+  --switch-bg: #dcdcdc;
+  --temp-grad: linear-gradient(90deg, #e6e6e6 0%, #8a8a8a 100%);
+  --good: #7be04a;
+  --bad: #ff8f8f;
+}
+:root[data-theme="light"] {
+  --bg: linear-gradient(125deg, #f6f7f9 0%, #e1e5e9 55%, #d3d8de 100%);
+  --card: #d9d9d9;
+  --text: #272727;
+  --muted: #5a5a5a;
+  --input-bg: #dcdcdc;
+  --input-border: #111;
+  --placeholder: #555;
+  --switch-bg: #dcdcdc;
+  --temp-grad: linear-gradient(90deg, #2f2f2f 0%, #9a9a9a 100%);
+  --good: #2c8a0f;
+  --bad: #c23535;
+}
+
+/* ========== База ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { min-height: 100%; }
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg) fixed;
+  color: var(--text);
+  min-height: 100vh;
+  transition: color .3s;
+}
+.app { max-width: 1400px; margin: 0 auto; padding: 56px 72px 70px; }
+
+/* ========== Верхняя панель ========== */
+.topbar {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: start;
+  gap: 72px;
+  margin-bottom: 44px;
+}
+.theme { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.switch {
+  width: 92px; height: 38px; border-radius: 20px;
+  background: var(--switch-bg); border: 1px solid #111;
+  position: relative; cursor: pointer;
+}
+:root[data-theme="dark"] .switch { border-color: transparent; }
+.knob {
+  position: absolute; top: 4px; left: 6px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #111; transition: transform .25s;
+}
+:root[data-theme="dark"] .knob { transform: translateX(52px); }
+.theme-label { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+.search {
+  display: flex; align-items: center; gap: 18px;
+  height: 56px; padding: 0 26px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 30px;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, .25);
+}
+.search-btn { background: none; border: 0; color: #8d8d8d; cursor: pointer; display: grid; place-items: center; }
+.search input {
+  flex: 1; min-width: 0; background: none; border: 0; outline: 0;
+  font: 400 16px "Poppins", sans-serif; color: var(--text);
+}
+.search input::placeholder { color: var(--placeholder); }
+
+.loc-btn {
+  height: 56px; padding: 0 28px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--btn-green); color: #111;
+  border: 0; border-radius: 30px; cursor: pointer;
+  font: 700 18px "Poppins", sans-serif;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, .25);
+  transition: filter .2s, transform .1s;
+}
+.loc-btn:hover { filter: brightness(1.07); }
+.loc-btn:active { transform: translateY(1px); }
+:root[data-theme="dark"] .loc-btn { color: #f4fff0; }
+
+.toast {
+  margin: -20px 0 24px; padding: 12px 20px; border-radius: 16px;
+  background: #b83232; color: #fff; font-weight: 500; font-size: 15px;
+}
+
+/* ========== Сетка ========== */
+.grid {
+  display: grid;
+  grid-template-columns: 462fr 708fr;
+  column-gap: 50px;
+  row-gap: 44px;
+  align-items: start;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: background .3s;
+}
+h3 { font-size: 26px; font-weight: 600; text-align: center; }
+
+/* Город + время */
+.city-card { height: 300px; text-align: center; padding: 44px 20px 0; }
+.city-card h2 { font-size: 32px; font-weight: 600; }
+.time { font-size: 86px; font-weight: 700; line-height: 1; margin-top: 46px; letter-spacing: -1px; }
+.date { font-size: 18px; font-weight: 300; margin-top: 4px; }
+
+/* Сейчас */
+.now-card {
+  height: 300px; position: relative; padding: 26px 26px 0;
+  display: grid; grid-template-columns: auto 1fr; align-items: start;
+}
+.temp {
+  font-size: 68px; font-weight: 700; line-height: 1.05;
+  background: var(--temp-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+.feels { font-size: 15px; font-weight: 500; color: var(--muted); }
+.feels b { font-size: 21px; margin-left: 4px; }
+.now-icon { justify-self: center; margin-top: 8px; width: 170px; height: 170px; margin-left: -10px; }
+.now-icon svg { width: 100%; height: 100%; }
+.condition {
+  position: absolute; left: 0; right: 0; bottom: 22px;
+  text-align: center; font-size: 28px; font-weight: 600;
+}
+
+/* Прогноз */
+.forecast-card { padding: 22px 0 14px; width: 375px; }
+.forecast { list-style: none; margin-top: 8px; padding: 0 16px 0 26px; }
+.forecast li {
+  display: grid; grid-template-columns: 62px 78px 1fr; align-items: center;
+  height: 54px; font-weight: 600;
+}
+.forecast .f-icon { width: 46px; height: 46px; }
+.forecast .f-icon svg { width: 100%; height: 100%; }
+.forecast .f-temp { font-size: 21px; text-align: center; }
+.forecast .f-date { font-size: 15.5px; text-align: right; }
+
+/* Фото */
+.photo-card {
+  position: relative; width: 94%; justify-self: center;
+  height: 410px; border-radius: 62px; overflow: hidden;
+  box-shadow: var(--shadow);
+  background: linear-gradient(135deg, #5f8fd0, #9bbbe6);
+}
+.photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .5s; }
+.photo-card img.loading { opacity: 0; }
+.photo-card figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 28px 18px;
+  font-size: 22px; font-weight: 600; color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,.55), transparent);
+}
+.photo-card.no-photo img { display: none; }
+
+/* Что надеть */
+.advice-card { padding: 24px 26px 26px; min-height: 300px; }
+.advice-head { font-size: 17px; font-weight: 600; line-height: 1.45; margin: 16px 0 18px; text-align: center; }
+.advice-list { list-style: none; display: grid; gap: 14px; }
+.advice-list li { display: flex; gap: 14px; align-items: center; font-size: 14.5px; line-height: 1.45; font-weight: 400; }
+.chip {
+  flex: none; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 22px;
+  background: rgba(127, 127, 127, .25);
+}
+
+/* Сравнение */
+.compare-card { padding: 24px 28px 28px; min-height: 300px; }
+.compare-form { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px 12px; margin-top: 18px; align-items: center; }
+.compare-form input {
+  height: 46px; padding: 0 20px; border-radius: 24px; min-width: 0;
+  font: 400 15px "Poppins", sans-serif; color: var(--text);
+  background: var(--input-bg); border: 1.5px solid var(--input-border); outline: 0;
+}
+:root[data-theme="dark"] .compare-form input { background: #333; }
+.compare-form input::placeholder { color: var(--placeholder); }
+.vs { font-weight: 700; font-size: 14px; color: var(--muted); }
+.cmp-btn {
+  grid-column: 1 / -1; height: 46px; border: 0; border-radius: 24px; cursor: pointer;
+  background: var(--btn-green); color: #111; font: 700 16px "Poppins", sans-serif;
+  box-shadow: 3px 4px 8px rgba(0, 0, 0, .25);
+}
+.cmp-btn:hover { filter: brightness(1.07); }
+.cmp-btn:disabled { opacity: .6; cursor: wait; }
+.hint { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+.compare-result { margin-top: 18px; }
+.cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cmp-col { background: rgba(127, 127, 127, .18); border-radius: 22px; padding: 16px 16px 12px; text-align: center; }
+.cmp-col h4 { font-size: 18px; font-weight: 600; }
+.cmp-col .c-icon { width: 70px; height: 70px; margin: 4px auto 0; }
+.cmp-col .c-icon svg { width: 100%; height: 100%; }
+.cmp-col .c-temp { font-size: 38px; font-weight: 700; line-height: 1.1; }
+.cmp-col .c-cond { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.cmp-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; padding: 6px 0; border-top: 1px solid rgba(127,127,127,.3); }
+.cmp-row b { font-weight: 600; }
+.cmp-row .win { color: var(--good); }
+.cmp-row .lose { color: var(--bad); }
+.cmp-summary { margin-top: 14px; font-size: 14.5px; font-weight: 500; line-height: 1.5; text-align: center; }
+.cmp-error { color: var(--bad); font-weight: 500; text-align: center; font-size: 14.5px; }
+.cmp-loading { text-align: center; color: var(--muted); font-size: 14.5px; }
+
+/* ========== Адаптив ========== */
+@media (max-width: 1100px) {
+  .app { padding: 36px 28px 60px; }
+  .topbar { gap: 24px; }
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .forecast-card { width: 100%; }
+  .photo-card { width: 100%; height: 320px; }
+}
+@media (max-width: 640px) {
+  .topbar { grid-template-columns: 92px 1fr; }
+  .loc-btn { grid-column: 1 / -1; justify-content: center; }
+  .now-card { grid-template-columns: 1fr; justify-items: center; height: auto; padding-bottom: 80px; }
+  .now-icon { margin-left: 0; }
+  .time { font-size: 70px; }
+  .compare-form { grid-template-columns: 1fr; }
+  .vs { text-align: center; }
+  .cmp-grid { grid-template-columns: 1fr; }
+}

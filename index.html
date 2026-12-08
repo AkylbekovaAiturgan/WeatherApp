@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23424242'/%3E%3Cg stroke='%23FFD60A' stroke-width='3.5' stroke-linecap='round'%3E%3Cline x1='42' y1='7' x2='42' y2='12'/%3E%3Cline x1='57' y1='22' x2='52' y2='22'/%3E%3Cline x1='52' y1='12' x2='49' y2='15'/%3E%3Cline x1='27' y1='12' x2='30' y2='15'/%3E%3C/g%3E%3Ccircle cx='42' cy='22' r='9' fill='%23FFB340'/%3E%3Cpath d='M16 52a9 9 0 0 1 1-17.9A13 13 0 0 1 42 32a10.5 10.5 0 0 1 2 20z' fill='%23e9f2fc'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+   
+    <header class="topbar">
+      <div class="theme">
+        <button class="switch" id="themeToggle" type="button" aria-label="Переключить тему"><span class="knob"></span></button>
+        <span class="theme-label" id="themeLabel">Dark Mode</span>
+      </div>
+
+      <form class="search" id="searchForm" autocomplete="off">
+        <button class="search-btn" type="submit" aria-label="Поиск">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+            <circle cx="21" cy="21" r="14"/><line x1="31.5" y1="31.5" x2="42" y2="42"/>
+          </svg>
+        </button>
+        <input id="cityInput" type="text" placeholder="Найдите свой город..." spellcheck="false">
+      </form>
+
+      <button class="loc-btn" type="submit" form="searchForm">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <circle cx="21" cy="21" r="14"/><line x1="31.5" y1="31.5" x2="42" y2="42"/>
+        </svg>
+        Поиск
+      </button>
+    </header>
+
+    <div class="toast" id="toast" role="alert" hidden></div>
+
+    <main class="grid">
+
+
+      <section class="card city-card">
+        <h2 id="cityName">Бишкек</h2>
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date"></div>
+      </section>
+
+      <section class="card now-card">
+        <div class="now-temp">
+          <div class="temp" id="temp">--°C</div>
+          <div class="feels">Ощущается: <b id="feels">--°C</b></div>
+        </div>
+        <div class="now-icon" id="nowIcon"></div>
+        <div class="condition" id="condition">Загрузка...</div>
+      </section>
+
+      <section class="card forecast-card">
+        <h3>Прогноз на 5 дней:</h3>
+        <ul class="forecast" id="forecast"></ul>
+      </section>
+
+      <figure class="photo-card" id="photoCard">
+        <img id="cityPhoto" alt="Фото города">
+        <figcaption id="photoCaption"></figcaption>
+      </figure>
+
+      <section class="card advice-card">
+        <h3>Что надеть сегодня?</h3>
+        <p class="advice-head" id="adviceHead">Загрузка...</p>
+        <ul class="advice-list">
+          <li><span class="chip" id="clothesIcon">👕</span><span id="clothesText"></span></li>
+          <li><span class="chip" id="umbrellaIcon">☂️</span><span id="umbrellaText"></span></li>
+        </ul>
+      </section>
+
+
+      <section class="card compare-card">
+        <h3>Сравнение двух городов</h3>
+        <form class="compare-form" id="compareForm" autocomplete="off">
+          <input id="cmpA" type="text" placeholder="Первый город" spellcheck="false">
+          <span class="vs">VS</span>
+          <input id="cmpB" type="text" placeholder="Второй город" spellcheck="false">
+          <button class="cmp-btn" type="submit">Сравнить</button>
+        </form>
+        <p class="hint">Можно сравнить только 2 города. Хотите другой — просто замените название.</p>
+        <div class="compare-result" id="compareResult"></div>
+      </section>
+
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
