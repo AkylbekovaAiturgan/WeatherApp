@@ -226,13 +226,57 @@ h3 { font-size: 26px; font-weight: 600; text-align: center; }
   .forecast-card { width: 100%; }
   .photo-card { width: 100%; height: 320px; }
 }
+/* ========== Мобильная версия: всё по центру ========== */
 @media (max-width: 640px) {
-  .topbar { grid-template-columns: 92px 1fr; }
-  .loc-btn { grid-column: 1 / -1; justify-content: center; }
-  .now-card { grid-template-columns: 1fr; justify-items: center; height: auto; padding-bottom: 80px; }
-  .now-icon { margin-left: 0; }
-  .time { font-size: 70px; }
-  .compare-form { grid-template-columns: 1fr; }
-  .vs { text-align: center; }
-  .cmp-grid { grid-template-columns: 1fr; }
+  .app { padding: 24px 16px 48px; }
+
+  .topbar { justify-items: center; }
+  .theme { justify-self: center; }
+
+  .grid {
+    justify-items: center;
+    row-gap: 28px;
+  }
+
+  /* все карточки одной ширины и по центру */
+  .card,
+  .photo-card {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    justify-self: center;
+  }
+
+  /* город и время */
+  .city-card { height: auto; padding: 36px 16px 32px; }
+  .time { margin-top: 28px; }
+
+  /* сейчас */
+  .now-card { text-align: center; }
+  .temp-block,
+  .feels { text-align: center; }
+  .feels b { margin-left: 4px; }
+  .now-icon { justify-self: center; margin: 8px auto 0; }
+
+  /* прогноз */
+  .forecast-card { width: 100%; }
+  .forecast {
+    max-width: 320px;
+    margin: 8px auto 0;
+    padding: 0 16px;
+  }
+
+  /* что надеть: иконка над текстом, всё по центру */
+  .advice-card { text-align: center; }
+  .advice-list li {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  /* сравнение */
+  .compare-card { text-align: center; }
+  .compare-form input { text-align: center; }
+
+  .toast { text-align: center; }
 }
