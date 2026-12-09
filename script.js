@@ -398,3 +398,12 @@ els.compareForm.addEventListener("submit", async (e) => {
 /* ---------- Старт ---------- */
 updateClock();
 showCity(loadSavedCity() || DEFAULT_CITY);
+/* ---------- Источники данных ---------- */
+(function addSources() {
+  const footer = document.createElement("footer");
+  footer.className = "sources";
+  footer.innerHTML =
+    `Погода и поиск городов: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · ` +
+    `Фото и описания городов: <a href="https://ru.wikipedia.org/" target="_blank" rel="noopener">Википедия</a>`;
+  document.body.appendChild(footer);
+})();
